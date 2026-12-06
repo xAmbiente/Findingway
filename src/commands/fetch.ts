@@ -7,7 +7,8 @@ import { applyLocalizedBuilder, resolveKey } from '@sapphire/plugin-i18next';
 import { ApplicationIntegrationType, MessageFlags, PermissionFlagsBits } from 'discord.js';
 
 @ApplyOptions<ChatInputCommand.Options>({
-	description: 'Triggers an immediate fetch'
+	description: 'Triggers an immediate fetch',
+	enabled: false
 })
 @RegisterChatInputCommand((builder) =>
 	applyLocalizedBuilder(builder, 'commands/fetch:root')
