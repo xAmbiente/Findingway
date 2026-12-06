@@ -5,7 +5,7 @@ import { FindingwayEmojis } from '#utils/emojis';
 import { ApplyOptions, RegisterChatInputCommand } from '@sapphire/decorators';
 import { UserError, type ChatInputCommand } from '@sapphire/framework';
 import { applyLocalizedBuilder, createLocalizedChoice, resolveKey } from '@sapphire/plugin-i18next';
-import { ApplicationIntegrationType, bold, channelMention, ContainerBuilder, MessageFlags } from 'discord.js';
+import { ApplicationIntegrationType, bold, channelMention, ContainerBuilder, MessageFlags, PermissionFlagsBits } from 'discord.js';
 
 @ApplyOptions<ChatInputCommand.Options>({
 	description: 'Change the settings of the bot'
@@ -52,6 +52,8 @@ import { ApplicationIntegrationType, bold, channelMention, ContainerBuilder, Mes
 			)
 		)
 		.addSubcommand((builder) => applyLocalizedBuilder(builder, 'commands/settings:show'))
+		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall)
+		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
 )
 export class SlashCommands extends FindingwayCommand {
 	public override async chatInputRun(interaction: ChatInputCommand.Interaction<'cached'>) {

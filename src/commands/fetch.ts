@@ -4,13 +4,15 @@ import { FindingwayEvents } from '#utils/constants';
 import { ApplyOptions, RegisterChatInputCommand } from '@sapphire/decorators';
 import { type ChatInputCommand } from '@sapphire/framework';
 import { applyLocalizedBuilder, resolveKey } from '@sapphire/plugin-i18next';
-import { ApplicationIntegrationType, MessageFlags } from 'discord.js';
+import { ApplicationIntegrationType, MessageFlags, PermissionFlagsBits } from 'discord.js';
 
 @ApplyOptions<ChatInputCommand.Options>({
 	description: 'Triggers an immediate fetch'
 })
 @RegisterChatInputCommand((builder) =>
-	applyLocalizedBuilder(builder, 'commands/fetch:root').setIntegrationTypes(ApplicationIntegrationType.GuildInstall)
+	applyLocalizedBuilder(builder, 'commands/fetch:root')
+		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall)
+		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
 )
 export class SlashCommands extends FindingwayCommand {
 	public override async chatInputRun(interaction: ChatInputCommand.Interaction<'cached'>) {
